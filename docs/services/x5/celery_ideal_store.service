@@ -1,0 +1,21 @@
+[Unit]
+Description=Celery Service
+After=network.target
+
+[Service]
+Type=forking
+User=ideal_store
+Group=ideal_store
+WorkingDirectory=/var/srv/ideal_store
+
+ExecStart=/var/srv/venv/bin/celery \
+multi start -A ideal_store --loglevel=INFO --logfile="./logs/celery.log" \
+w.celery w.low \
+-Q:w.celery celery -Q:w.low high,celery,low \
+-c:w.celery 1 -c:w.low 1
+
+ExecStop=/var/srv/venv/bin/celery multi stop \
+w.celery w.low
+
+[Install]
+WantedBy=multi-user.target

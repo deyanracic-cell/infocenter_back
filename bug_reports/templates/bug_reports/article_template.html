@@ -1,0 +1,23 @@
+{% extends 'bug_reports/base.html' %}
+{% load common_extras %}
+{% block content %}
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">Вы являетесь Экспертом от ИнфоЦентра по статье размещенной на портале <a href="{{ host }}">ИнфоЦентр</a>. </td>
+    </tr>
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 20px;">По вашей статье с названием <b>{{ article.title }}</b> добавлено сообщение об ошибке.
+        </td>
+    </tr>
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;"><strong>Ссылка на страницу ошибки:</strong> <a href="{% absolut  bug_report.url_page %}">{% absolut  bug_report.url_page %}</a></td>
+    </tr>
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;"><strong>Текст ошибки:</strong> {{ bug_report.comment }}</td>
+    </tr>
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;"><strong>Автор:</strong> {{ request_user.get_fio }}</td>
+    </tr>
+    <tr>
+        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-top: 20px;">Внесите исправления и измените статус ошибки на обработано в разделе <a href="https://infocenter.x5.ru/errors">https://infocenter.x5.ru/errors</a></td>
+    </tr>
+{% endblock %}

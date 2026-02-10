@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Инфоцентр согласование материалов</title>
+
+</head>
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                <tbody>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                </tr>
+                <tr >
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">Вы являетесь согласующим информационного письма размещенного на портале <a href="{{ host }}">ИнфоЦентр</a></td>
+                </tr>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Информационное письмо с названием <b>{{ info_message.about }}</b> возвращено в черновик администратором портала <b>{{ request_user.username}}{% if request_user.fio %}/{{ request_user.fio }}{% endif %}</b></td>
+                </tr>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">при необходимости информационное письмо будет направлено на согласование повторно</td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

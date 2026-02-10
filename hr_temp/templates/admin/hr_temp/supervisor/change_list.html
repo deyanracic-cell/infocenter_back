@@ -1,0 +1,12 @@
+{% extends 'admin/change_list.html' %}
+{% block object-tools %}
+    {% if user.is_superuser %}
+      <form action="{% url 'integrations:excel_csv:spv' %}" method="POST" enctype='multipart/form-data'>
+        {% csrf_token %}
+          <input type="file" required name="file">
+        <input type="submit" value="Импорт Супервайзеров" />
+      </form>
+    {% endif %}
+
+    {{ block.super }}
+{% endblock %}

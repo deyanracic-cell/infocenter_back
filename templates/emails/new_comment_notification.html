@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        
+    </style>
+</head>
+
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                <tbody>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                </tr>
+                <tr >
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">
+                        {% autoescape off %}{{ message }}{% endautoescape %}
+                    </td>
+                </tr>
+                <tr >
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 5px;color: #44444F;padding-bottom: 30px;padding-top: 5px;">
+                        Текст комментария: <i>{{ comment }}</i>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

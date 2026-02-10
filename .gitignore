@@ -1,0 +1,26 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE stuff:
+.idea/
+.project/
+.tags*
+
+.directory
+.idea
+.env
+logs/
+media/
+static/*
+# nginx/
+.dockerignore
+Dockerfile
+.coverage
+.coveragerc
+htmlcov/
+!/distributions/static/distributions/
+celerybeat-schedule
+pip.conf
+/docker-compose.yml

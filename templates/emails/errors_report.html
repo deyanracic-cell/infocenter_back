@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+    <style>
+        .error_tab {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        .error_tab tr {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        .error_tab td {
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        .error_tab th{
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        
+
+    </style>
+</head>
+
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                <tbody>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                </tr>
+                <tr >
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">
+                        {% autoescape off %}{{ message }}{% endautoescape %}
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">
+                        <table class="error_tab">
+                            <tbody>
+                            <tr class="error_tab">
+                                <th style="width: 200px; ">Наименование</th>
+                                <th style="width: 500px; ">Значение</th>
+                            </tr>
+                            {% for error in errors %}
+                                <tr>
+                                    <td colspan="2" style="background: #828282; height: 0.01em;"></td>
+                                </tr>
+                                {% for key, value in error.items %}
+                                    <tr>
+                                        <td style="width: 200px; ">{{ key }}</td>
+                                        <td style="width: 500px; ">{{ value }}</td>
+                                    </tr>
+                                {% endfor %}
+                                
+                            {% endfor %}
+
+                            </tbody>
+
+                        </table>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

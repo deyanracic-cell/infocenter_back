@@ -1,0 +1,86 @@
+# образ докера в котором происходит CI (возможно лучше выбрать другой)
+image: docker-registry.x5.ru/python:3.9-buster
+
+
+# переменные для настройки БД
+variables:
+    POSTGRES_DB: db_test
+    POSTGRES_USER: user_test
+    POSTGRES_PASSWORD: pass_test
+    DB_HOST: postgis
+    PIP_ROOT_USER_ACTION: ignore
+    TEST_ENV: 1
+
+# порядок стадий на которые разбит CI
+stages:
+    - lint
+    - test
+    - deploy
+
+
+unittests:
+  stage: test
+  script:
+    - pip install -r requirements.txt --index-url https://art.x5.ru/artifactory/api/pypi/pypi/simple
+    - python manage.py makemigrations --check --dry-run
+    - python manage.py test
+  services:
+    # используем образ докера БД
+    - name: ${DOCKER_REGISTRY}/postgres
+      command: ['-F', '-c', 'full_page_writes=off', '-c', 'synchronous_commit=off']
+      alias: postgis
+    # используем образ докера БД redis
+    - name: ${DOCKER_REGISTRY}/redis:alpine
+      alias: redis
+  except:
+    - master
+  before_script:
+    - rm -rf /etc/apt/sources.list
+    - echo "deb https://art.x5.ru/artifactory/deb-debian-remote bullseye main" >> /etc/apt/sources.list
+    - echo "deb https://art.x5.ru/artifactory/deb-debian-remote bullseye-updates main" >> /etc/apt/sources.list
+    - echo "deb https://art.x5.ru/artifactory/deb-debian-security-remote bullseye-security main" >> /etc/apt/sources.list
+    - apt-get update
+    - apt-get install -y python3-dev libldap2-dev libsasl2-dev ldap-utils tox lcov valgrind
+  variables:
+    SECRET_KEY: $CI_SECRET_KEY
+    DATABASE_URL: $CI_DATABASE_URL
+    DJANGO_ALLOWED_HOSTS: $CI_DJANGO_ALLOWED_HOSTS
+
+
+# джоб проверки кода по линтеру
+flake8:
+  stage: lint
+  script:
+    - python --version
+    - pip install --upgrade pip --index-url https://art.x5.ru/artifactory/api/pypi/pypi/simple
+    - pip install flake8 --index-url https://art.x5.ru/artifactory/api/pypi/pypi/simple
+    - flake8 --config .flake8
+  except:
+    - master
+
+
+staging:
+  stage: deploy
+  script:
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh -o StrictHostKeyChecking=no -t ideal_store@msk-dpro-aps460 bash -ic 'xupdate'
+  only:
+    - dev
+
+
+production:
+  stage: deploy
+  script:
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add - > /dev/null
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh -o StrictHostKeyChecking=no -t ideal_store@msk-dpro-aps461 bash -ic 'xupdate'
+
+  when: manual
+  only:
+    - dev
+

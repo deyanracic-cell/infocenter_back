@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Инфоцентр согласование материалов</title>
+
+</head>
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                {% if info_message %}
+                    <tbody>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                    </tr>
+                    <tr >
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">Вы указаны в качестве согласующего информационного письма от Инфоцентра.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Название ИП: <b>{{ info_message.about }}</b></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F; padding-bottom: 0px;padding-top: 0px;">Плановая дата публикации: <b>
+                            {% if info_message.plan_public_date %}
+                                {{ info_message.plan_public_date| date:"d.m.Y" }}
+                            {% else %}
+                                Опубликовать немедленно
+                            {% endif %}
+                        </b></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Кому (регион): <b>{{ info_message.get_geography_name  }}</b></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Получатель: <b>{{ info_message.recipient  }}</b></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F; padding-bottom: 0px;padding-top: 20px;">Информационное письмо - во вложении. </td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Примите решение по информационному письму:</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">
+                            <ol>
+                                <li><a href="{{ agreed_link }}">Согласовать</a></li>
+                                <li><a href="{{ on_revision_link }}">На доработку/отклонить</a></li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Если информационное письмо будет отправлено на доработку/отклонено - необходимо заполнить комментарий (указать причину).</td>
+                    </tr>
+                    </tbody>
+                {% else %}
+                    <tbody>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                    </tr>
+                    <tr >
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">
+                            Вы указаны в качестве согласующего перед публикацией информации на портале Инфоцентр <br>(База знаний для сотрудников магазина).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Название статьи: <b>{{ article.title }}</b></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F; padding-bottom: 0px;padding-top: 20px;">Перейдите по ссылке <a href="{{ article.web_link }}">(Ссылка на статью)</a> для ознакомления с материалами.</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Примите решение по статье:</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">
+                            <ol>
+                                <li> <a href="{{ agreed_link }}">Согласовать</a></li>
+                                <li><a href="{{ on_revision_link }}">На доработку/отклонить</a></li>
+                            </ol>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">Если статья будет отправлена на доработку/отклонена - необходимо заполнить комментарий (указать причину).</td>
+                    </tr>
+                    </tbody>
+                {% endif %}
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+</body>
+</html>

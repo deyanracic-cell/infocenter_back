@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>При попытке создания задачи в АСУЗ возникла ошибка</title>
+
+</head>
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                    <tbody>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Добрый день!</h2></td>
+                    </tr>
+                    <tr >
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 20px;">
+                            При попытке создания задачи в АСУЗ с названием {{ task.title }} по информационному письму
+                            с названием {{ task.inf_message.about }} возникла ошибка содержащая следующий текст:
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>{{ task.status_create_to_asuz }}</h2></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;">
+                            Выполните попытку повторной отправки задачи в асуз по следующему алгоритму:
+                            Откройте django админ портала ИнфоЦентр {{ url_admin }}  → в левом меню выберите раздел
+                            “Задачи инфо.писем“ → найдите письмо в таблице используя поиск и отметьте не отправленное
+                            галочкой → в меню действия выберите пункт “Отправить в АСУЗ“ и нажмите кнопку “Выполнить“</td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F; padding-bottom: 0px;padding-top: 0px;">Если данное действие не устранит проблему - свяжитесь с группой поддержки портала.</td>
+                    </tr>
+
+                    </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

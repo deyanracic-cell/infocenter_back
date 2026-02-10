@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}Django Admin{% endblock %}
+
+{% block extrahead %}
+    <link rel="icon" href="{% static 'admin/favicon.ico' %}" sizes="48x48" />
+{% endblock %}
+
+
+{% block userlinks %}
+    <a href="/api/docs">Документация API</a> /
+    {% if user.has_usable_password %}
+        <a href="{% url 'admin:password_change' %}">Изменить пароль</a> /
+    {% endif %}
+    <a href="{% url 'admin:logout' %}">Выход</a>
+{% endblock %}

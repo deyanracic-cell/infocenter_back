@@ -1,0 +1,15 @@
+[flake8]
+extend-ignore = E203
+exclude =
+    .git,
+    __pycache__,
+    _CI,
+    */migrations,
+    raw_query.py
+
+per-file-ignores =
+    urls.py: E501,
+    excel.py: E501,
+    models.py: E501,
+max-complexity = 10
+max-line-length = 119

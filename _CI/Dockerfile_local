@@ -1,0 +1,27 @@
+# pull official base image
+FROM python:3.9-slim
+
+# dependencies for wkhtmltopdf
+RUN apt-get update && \
+apt-get install -y wget xz-utils libxext6 fontconfig libxrender1 libjpeg62-turbo xfonts-75dpi xfonts-base
+RUN wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-3/wkhtmltox_0.12.6.1-3.bullseye_amd64.deb -O  wkhtmltox.deb -q
+RUN chmod +x wkhtmltox.deb && dpkg -i wkhtmltox.deb && apt-get -f install
+
+# dependencies for python-ldap
+RUN apt-get update && \
+apt-get --yes install build-essential python3-dev libmemcached-dev libldap2-dev libsasl2-dev libssl-dev libzbar-dev  ldap-utils tox lcov valgrind && \
+apt-get clean
+
+# set environment variables
+ENV PYTHONDONTWRITEBYTECODE 1
+ENV PYTHONUNBUFFERED 1
+
+# set work directory
+WORKDIR /app
+
+COPY ./requirements.txt /app/requirements.txt
+RUN pip install --upgrade pip
+
+RUN pip install -r requirements.txt
+COPY ./_CI/.env /app/project/
+COPY . /app/

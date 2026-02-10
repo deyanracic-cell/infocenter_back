@@ -1,0 +1,15 @@
+[Unit]
+Description=Ideal Store Gunicorn Service
+After=network.target
+
+[Service]
+User=ideal_store
+
+WorkingDirectory=/var/srv/ideal_store
+
+ExecStart=/var/srv/venv/bin/gunicorn ideal_store.wsgi:application \
+--bind 0.0.0.0:4000 --workers 5 --timeout 900 \
+--error-logfile ./logs/gunicorn_errors.log
+
+[Install]
+WantedBy=multi-user.target

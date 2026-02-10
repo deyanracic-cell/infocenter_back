@@ -1,0 +1,203 @@
+{% load common_extras %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Энциклопедия</title>
+    <style>
+        {#@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');#}
+        @import url('{% static 'fonts_inter.css' %}');
+        @media print {
+            .new-page {
+                page-break-before: always;
+            }
+        }
+
+        img {
+            border: none;
+            -ms-interpolation-mode: bicubic;
+            max-width: 100%;
+        }
+
+        .img-top-wrapper img {
+            max-width: 464px;
+            width: 464px;
+            height: auto;
+            max-height: 300px;
+        }
+
+        .img-middle-wrapper img {
+            max-width: 500px;
+            width: auto;
+            height: 254px;
+            max-height: 395px;
+        }
+
+        .text_cover_title h1 {
+            color: #6A19f2;
+            font-size: 30pt;
+            text-align: center;
+            margin-bottom: 200px;
+            margin-top: 400px;
+
+        }
+
+        .table_of_contents h1 {
+            color: #6A19f2;
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 50px;
+
+        }
+        .table_of_contents table {
+            border: 0px solid black;
+
+            border-spacing: 0;
+            border-color: gray;
+            margin-bottom: 70px;
+
+        }
+        .table_of_contents table td {
+            border: 0px solid black;
+            padding: 10px 10px 10px 10px;
+            font-size: 14pt;
+        }
+
+        .notes h1{
+            color: #6A19f2;
+            font-size: 40px;
+            text-align: center;
+
+
+        }
+
+        .footer-img img {
+            max-width: 146px;
+            width: 146px;
+            height: 34px;
+            max-height: 34px;
+        }
+
+        .mail-type img {
+            max-width: 24px;
+            width: 24px;
+            height: 24px;
+            max-height: 24px;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            font-size: 14px;
+            line-height: 1.4;
+            color: #515759;
+            margin: 0;
+            padding: 0;
+            -ms-text-size-adjust: 100%;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        h1 {
+            color: #0C1014;
+        }
+
+        .body {
+            width: 100%;
+        }
+
+        .container {
+            display: block;
+            margin: 0 auto !important;
+            max-width: 800px;
+            width: 800px;
+        }
+
+        .content {
+            box-sizing: border-box;
+            display: block;
+            margin: 20px auto;
+            max-width: 680px;
+        }
+
+        .main {
+            position: relative;
+            background-color: #ffffff;
+            border-radius: 40px 40px 0 0;
+            width: 100%;
+        }
+
+        .wrapper-tb {
+            display: flex;
+            flex-direction: column;
+            margin: 0 71px 0;
+            width: 538px;
+            max-width: 538px;
+        }
+
+        .img-top-wrapper {
+            display: flex;
+            align-content: center;
+            justify-content: center;
+            margin: 0 0 200px;
+        }
+        .wrapper-tb {
+            margin: 0 71px 0;
+            width: 538px;
+            max-width: 538px;
+        }
+        .att-extra span {
+            font-family: 'Inter', Arial, sans-serif;
+            font-style: normal;
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            color: #828282;
+            margin-right: 20px;
+        }
+
+        .att-extra span:last-child {
+            margin-right: 0;
+        }
+
+
+
+        .task-container .att-item {
+            margin-bottom: 0;
+        }
+
+
+        .footer p {
+            color: #999999;
+            font-size: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<div class="body">
+
+    <div class="container">
+
+        <div class="content">
+            <div class="main">
+
+                <div class="wrapper-tb">
+
+                    <div class="img-top-wrapper">
+                        <img width="146" height="34"
+                             src="{% proxy_static 'distributions/img/Milu_main.svg' %}"
+                             alt="Пятерочка" data-bit="iit">
+                    </div>
+
+                    <div class="text_cover_title">
+                        <h1>ЭНЦИКЛОПЕДИЯ РАБОТНИКА ТОРГОВОГО ЗАЛА</h1>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

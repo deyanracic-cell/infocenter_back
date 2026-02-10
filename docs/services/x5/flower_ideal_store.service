@@ -1,0 +1,14 @@
+[Unit]
+Description=Flower Service
+After=network.target
+
+[Service]
+User=ideal_store
+
+WorkingDirectory=/var/srv/ideal_store
+
+ExecStart=/var/srv/venv/bin/celery -A ideal_store flower --port=5555
+
+
+[Install]
+WantedBy=multi-user.target

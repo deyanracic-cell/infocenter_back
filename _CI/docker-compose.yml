@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  postgres:
+    restart: always
+    image: postgres
+    environment:
+      - POSTGRES_PASSWORD=
+      - POSTGRES_USER=milu
+      - POSTGRES_DB=milu
+      - LANG=ru_RU.utf8
+    volumes:
+      - pg_data:/var/lib/postgresql/data/
+    ports:
+      - 5434:5432
+
+  web:
+    restart: always
+    build:
+      context: ./
+      dockerfile: ./_CI/Dockerfile
+    command: ./_CI/entrypoint-web.sh
+    volumes:
+      - ./logs:/app/logs/
+      - ./static:/app/static/
+      - ./media:/app/media/
+    expose:
+      - 8000
+    depends_on:
+      - redis
+      - postgres
+
+#  celery:
+#    build: ./
+#    command: ./_CI/entrypoint-celery.sh
+#    volumes:
+#      - ./:/app/
+#    depends_on:
+#      - web
+#      - redis
+
+  dashboard:
+    restart: always
+    image: mher/flower
+    command: ["flower", "--broker=redis://redis:6379/0", "--port=5555"]
+
+    ports:
+      - 5555:5555
+    depends_on:
+      - web
+      - redis
+
+  redis:
+    restart: always
+    image: redis:5-alpine
+    volumes:
+      - redis_data:/data
+
+  nginx:
+    restart: always
+    image: nginx:latest
+    ports:
+      - 8083:80
+    volumes:
+      - ./_CI/nginx:/etc/nginx/conf.d
+      - ./static:/static/
+      - ./media:/media/
+    depends_on:
+      - web
+
+volumes:
+  pg_data:
+    name: backend_pg_data
+  redis_data:

@@ -1,0 +1,59 @@
+{% load common_extras %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Крайний срок исполнения задачи истек</title>
+
+</head>
+<body>
+<table align="left" border="0" cellpadding="10" cellspacing="10" width="800px" style="max-width: 800px; white-space: normal !important;">
+    <tbody>
+    <tr>
+        <td >
+            <table>
+                    <tbody>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" ><h2>Здравствуйте!</h2></td>
+                    </tr>
+                    <tr>
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" >Сформирован отчёт по статусу исполнения задачи:</td>
+                    </tr>
+                    <tr >
+                        <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;padding-bottom: 30px;padding-top: 5px;">
+                            <div><b>Наименование: </b>{{ task.asuz_deviation_type.value }}. Задача {{ task.order_num }}</div>
+                            <div><b>К информационному письму №: </b> {{ task.info_message.get_number }} от {{task.info_message.get_public_date|date:"d.m.Y"}}.</div>
+                            <div><b>Дата задачи : </b> C {{ task.staging_dt|date:"d.m.Y" }} по <strong style="color: red;">{{ task.deadline_dt|date:"d.m.Y" }}</strong></div>
+                        </td>
+                    </tr>
+                    {% if not error and not task.sub_tasks_update_error %}
+                        <tr>
+                            <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" > Отчёт доступен по <a href="{% proxy_path task.sub_tasks_list_file.url %}">ссылке</a>.</td>
+                        </tr>
+                    {% endif %}
+                    
+                    {% if error %}
+                        <tr>
+                            <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" >
+                                При выполнении запроса произошла ошибка:  <span style="color: red">{{ error }}</span>
+                            </td>
+                        </tr>
+                    {% endif %}
+                    
+                    {% if task.sub_tasks_update_error %}
+                        <tr>
+                            <td style="font-family: 'Inter', Arial, sans-serif;font-size: 14px;vertical-align: top;font-style: normal;font-weight: 400;line-height: 27px;color: #44444F;" >
+                                Ответ из АСУЗ содержит информацию об ошибке: <span style="color: red">{{ task.sub_tasks_update_error }}</span>
+                            </td>
+                        </tr>
+                    {% endif %}
+
+                    </tbody>
+            </table>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
